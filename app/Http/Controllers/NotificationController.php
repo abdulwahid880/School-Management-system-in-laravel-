@@ -15,6 +15,9 @@ class NotificationController extends Controller
      */
     public function index($id)
     {
+      if (\Auth::user()->hasRole('student')) {
+        $id = \Auth::user()->id;
+      }
       $msg = Notification::with('teacher.department')->where('student_id',$id)->orderBy('id','desc')->paginate(10);
       $msgs = [];
       foreach($msg as $m){
